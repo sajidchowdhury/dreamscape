@@ -22,7 +22,10 @@ jobs:
           node-version: 24
 
       - name: Install dependencies
-        run: npm install
+        # npm ci (not npm install): fails when package-lock.json is out of
+        # sync with the workspace manifests — exactly the drift that broke the
+        # Docker image build ("next: not found"). Keep the lock file fresh.
+        run: npm ci --no-audit --no-fund
 
       - name: Typecheck
         run: npm run typecheck --workspace @dreamscape/web
