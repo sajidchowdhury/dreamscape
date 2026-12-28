@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "@dreamscape/design-tokens/tokens.css";
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-body);
+}
