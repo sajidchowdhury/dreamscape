@@ -11,6 +11,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CitySeeder::class,
             WorldConfigSeeder::class,
+            FeniPoiSeeder::class,
+            Phase2PrototypeSeeder::class,
             DevAdminSeeder::class,
         ]);
     }
