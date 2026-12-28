@@ -14,6 +14,7 @@ An immersive 3D real estate discovery platform — a cinematic, interactive 3D w
 
 ```
 dreamscape/
+├── docker-compose.yml  # local Docker test stack (web + api + mysql) — see DOCKER.md
 ├── apps/
 │   ├── web/            # Next.js 16 (App Router) — world (Phase 1) + Feni city (Phase 2)
 │   └── api/            # Laravel 13 — versioned /api/v1 + Filament admin
@@ -35,6 +36,16 @@ dreamscape/
 - PHP >= 8.3, Composer >= 2
 - MySQL 8 for local API development (automated tests use SQLite in-memory)
 - Optional: Redis 7 (cache/queues) — off by default
+
+## Docker — one-command local test
+
+Got Docker? Skip the prerequisites entirely:
+
+```bash
+docker compose up --build     # web :3000 · api :8000 · admin :8000/admin · mysql :3306
+```
+
+Full guide — [DOCKER.md](DOCKER.md).
 
 ## Frontend — apps/web
 
@@ -112,7 +123,8 @@ node infrastructure/scripts/geo/build-world-data.mjs \
 
 - Phase 0: foundation — Gate A (PR #1).
 - Phase 1: Bangladesh 3D world — Gate B (see [docs/PHASE-1-REPORT.md](docs/PHASE-1-REPORT.md)).
-- Phase 2 next: Feni city environment, buildings/interiors, MapLibre (not started).
+- Phase 2: Feni city environment — Gate C (PR #4, see [docs/PHASE-2-REPORT.md](docs/PHASE-2-REPORT.md)).
+- Next (BUILD-PLAN §14): real building/interior models, listings/search/auth, S3 asset pipeline, deployment.
 
 ## Phase 2 — Feni city environment (`/city/feni`)
 

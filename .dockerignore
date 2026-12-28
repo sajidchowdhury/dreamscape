@@ -1,0 +1,17 @@
+# Docker build context for the web image (repository root).
+.git
+.github
+**/node_modules
+**/.next
+**/dist
+**/*.tsbuildinfo
+npm-debug.log*
+
+# Only the web app and workspace packages are needed in this context
+apps/api
+docs
+infrastructure
+
+# Environment files never enter images
+**/.env
+**/.env.*

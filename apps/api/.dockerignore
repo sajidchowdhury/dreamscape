@@ -1,0 +1,10 @@
+# Docker build context for the api image (apps/api).
+.git
+vendor
+node_modules
+.phpunit.cache
+.phpunit.result.cache
+.env
+.env.backup
+.env.production
+storage/logs/*.log
