@@ -1,0 +1,19 @@
+{
+  "name": "dreamscape",
+  "private": true,
+  "version": "0.1.0",
+  "description": "DREAMSCAPE — immersive 3D real estate discovery platform (monorepo)",
+  "workspaces": [
+    "packages/*",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @dreamscape/web",
+    "build": "npm run build --workspace @dreamscape/web",
+    "lint": "npm run lint --workspace @dreamscape/web",
+    "typecheck": "npm run typecheck --workspace @dreamscape/web"
+  }
+}
