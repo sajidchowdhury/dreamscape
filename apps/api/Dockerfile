@@ -26,7 +26,11 @@ RUN composer update --prefer-dist --no-interaction --no-progress --no-scripts
 COPY . .
 COPY docker/entrypoint.sh /usr/local/bin/docker-entrypoint
 
-RUN chmod +x /usr/local/bin/docker-entrypoint \
+# Normalize CRLF -> LF before chmod: Windows checkouts (git core.autocrlf=true)
+# deliver the script with \r\n endings, which breaks the `#!/bin/sh` shebang
+# inside the container ("exec ... no such file or directory" restart loop).
+RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint \
+    && chmod +x /usr/local/bin/docker-entrypoint \
     && composer dump-autoload --optimize \
     && php artisan package:discover --ansi \
     ; php artisan storage:link || true \
