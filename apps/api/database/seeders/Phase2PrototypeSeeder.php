@@ -82,8 +82,9 @@ class Phase2PrototypeSeeder extends Seeder
                     ['G-2', 74.0, 0],
                 ]
                 : [
-                    [strtoupper(chr(65 + $number)).'-1', 118.4, 3],
-                    [strtoupper(chr(65 + $number)).'-2', 96.2, 2],
+                    // Floor number 1 maps to letter A (chr(64 + number)).
+                    [strtoupper(chr(64 + $number)).'-1', 118.4, 3],
+                    [strtoupper(chr(64 + $number)).'-2', 96.2, 2],
                 ];
 
             foreach ($units as [$label, $area, $bedrooms]) {
