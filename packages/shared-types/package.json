@@ -1,0 +1,8 @@
+{
+  "name": "@dreamscape/shared-types",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript types mirroring the Dreamscape API contract",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@dreamscape/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Design tokens for the Dreamscape experience (single source of truth)",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./tokens.css"
+  }
+}
