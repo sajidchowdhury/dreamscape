@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -9,7 +10,15 @@ class CitiesApiTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected bool $seed = true;
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // RefreshDatabase only migrates (and would seed) for the alphabetically
+        // first test class — its static state skips migrate:fresh afterwards.
+        // Seed explicitly and loudly so data-dependent tests are order-independent.
+        $this->artisan('db:seed', ['--class' => DatabaseSeeder::class])->assertSuccessful();
+    }
 
     public function test_cities_index_returns_seeded_cities_in_priority_order(): void
     {

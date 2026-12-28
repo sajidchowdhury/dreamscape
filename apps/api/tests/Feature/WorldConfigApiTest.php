@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -9,7 +10,14 @@ class WorldConfigApiTest extends TestCase
 {
     use RefreshDatabase;
 
-    protected bool $seed = true;
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // See CitiesApiTest — static RefreshDatabase state skips migrate:fresh
+        // for later classes, so seeding must be explicit here as well.
+        $this->artisan('db:seed', ['--class' => DatabaseSeeder::class])->assertSuccessful();
+    }
 
     public function test_world_config_returns_scene_contract(): void
     {
