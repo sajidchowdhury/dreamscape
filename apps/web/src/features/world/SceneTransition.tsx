@@ -1,0 +1,49 @@
+'use client';
+
+/**
+ * SceneTransition (BUILD-PLAN §7.7): fade-to-white handoff stub for the Feni
+ * environment with a clear "prototype" watermark (spec §13.3). The full
+ * geographic Feni city data and buildings are Phase 2 scope.
+ */
+
+import { useWorldStore } from './store';
+
+export function SceneTransition() {
+  const cameraState = useWorldStore((s) => s.cameraState);
+  const selectedCitySlug = useWorldStore((s) => s.selectedCitySlug);
+  const selectCity = useWorldStore((s) => s.selectCity);
+
+  const isFeniFocus = cameraState === 'CITY_FOCUS' && selectedCitySlug === 'feni';
+
+  return (
+    <div
+      aria-hidden={!isFeniFocus}
+      className={`pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-sand-50 transition-opacity duration-1000 ease-out ${
+        isFeniFocus ? 'pointer-events-auto opacity-95' : 'opacity-0'
+      }`}
+    >
+      <div className="flex flex-col items-center gap-6 px-6 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-river-500">
+          Dreamscape · Feni
+        </p>
+        <h2 className="max-w-md font-display text-3xl font-semibold text-night-950 sm:text-4xl">
+          Feni — prototype environment
+        </h2>
+        <p className="max-w-md text-sm text-night-800">
+          This is a handoff stub: the walkthrough prototype watermark stays visible until
+          Phase 2 ships the full geographic Feni city data and building models.
+        </p>
+        <button
+          type="button"
+          onClick={() => selectCity(null)}
+          className="rounded-full bg-night-950 px-6 py-2.5 text-sm font-semibold text-sand-50 transition-colors hover:bg-night-800"
+        >
+          Back to world
+        </button>
+      </div>
+      <span className="absolute bottom-6 right-8 rotate-[-4deg] text-lg font-bold uppercase tracking-widest text-night-950/40">
+        Prototype
+      </span>
+    </div>
+  );
+}

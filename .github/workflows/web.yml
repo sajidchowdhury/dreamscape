@@ -30,6 +30,9 @@ jobs:
       - name: Lint
         run: npm run lint --workspace @dreamscape/web
 
+      - name: Unit tests (vitest)
+        run: npm run test --workspace @dreamscape/web
+
       - name: Production build
         run: npm run build --workspace @dreamscape/web
         env:
