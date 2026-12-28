@@ -1,0 +1,6 @@
+# Line-ending policy — keeps Docker images built from Windows working copies
+# healthy. Without `eol=lf`, git-for-windows (core.autocrlf=true) checks out
+# shell scripts with CRLF, and the container entrypoint dies on the
+# `#!/bin/sh` shebang ("exec /usr/local/bin/docker-entrypoint: no such file
+# or directory" restart loop).
+*.sh text eol=lf
