@@ -10,6 +10,9 @@ jobs:
   tests:
     name: PHPUnit (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
     strategy:
       fail-fast: false
       matrix:
@@ -34,6 +37,9 @@ jobs:
   mysql-smoke:
     name: MySQL migrations + seeders
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/api
     services:
       mysql:
         image: mysql:8.0
