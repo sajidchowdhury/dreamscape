@@ -26,6 +26,11 @@ class AdminPanelTest extends TestCase
     {
         $admin = User::factory()->admin()->create();
 
-        $this->actingAs($admin)->get('/admin')->assertOk();
+        // Filament 4: the panel root (/admin) is a redirect controller that
+        // sends authorized users to their home URL — follow it to the dashboard.
+        $this->actingAs($admin)
+            ->followingRedirects()
+            ->get('/admin')
+            ->assertOk();
     }
 }

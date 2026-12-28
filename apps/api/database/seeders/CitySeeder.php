@@ -13,6 +13,8 @@ class CitySeeder extends Seeder
      */
     public function run(): void
     {
+        // Positional arguments: Laravel 13 renamed upsert()'s third parameter
+        // ($updateColumns -> $update), so named arguments break across versions.
         City::query()->upsert([
             [
                 'slug' => 'feni',
@@ -50,7 +52,7 @@ class CitySeeder extends Seeder
                 'is_visible' => true,
                 'scene_config' => null,
             ],
-        ], uniqueBy: ['slug'], updateColumns: [
+        ], ['slug'], [
             'name', 'name_bn', 'country_code', 'division', 'latitude', 'longitude', 'display_priority', 'is_visible', 'scene_config',
         ]);
     }
