@@ -49,8 +49,8 @@ services:
       APP_DEBUG: "true"
       APP_URL: ${API_URL:-http://localhost:8000}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
-      CORS_ALLOWED_ORIGINS: ${FRONTEND_URL:-http://localhost:3000}
-      SANCTUM_STATEFUL_DOMAINS: localhost:3000
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      SANCTUM_STATEFUL_DOMAINS: ${SANCTUM_STATEFUL_DOMAINS:-localhost:3000,127.0.0.1:3000}
       SESSION_DOMAIN: localhost
       DB_CONNECTION: mysql
       DB_HOST: mysql
@@ -77,7 +77,13 @@ services:
       context: .
       dockerfile: apps/web/Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+        # Empty by default = same-origin mode: the browser talks to this Next
+        # server only, which forwards /api/v1/* to the api service over the
+        # compose network (route handler apps/web/src/app/api/v1/[[...path]]).
+        # Set NEXT_PUBLIC_API_URL in .env to switch the browser back to
+        # direct API calls (needs CORS).
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-}
+        API_PROXY_URL: ${API_PROXY_URL:-http://api:8000}
     container_name: dreamscape-web
     restart: unless-stopped
     depends_on:
@@ -85,6 +91,7 @@ services:
     environment:
       NODE_ENV: production
       NEXT_TELEMETRY_DISABLED: 1
+      API_PROXY_URL: ${API_PROXY_URL:-http://api:8000}
     ports:
       - "${WEB_PORT:-3000}:3000"
 

@@ -22,11 +22,16 @@ RUN npm ci --no-audit --no-fund
 COPY packages ./packages
 COPY apps/web ./apps/web
 
-# NEXT_PUBLIC_* variables are inlined at build time; the browser calls the API
-# through the host-published port (default http://localhost:8000). Override
-# with: docker compose build --build-arg NEXT_PUBLIC_API_URL=<url> web
-ARG NEXT_PUBLIC_API_URL=http://localhost:8000
+# NEXT_PUBLIC_* variables are inlined at build time.
+# - NEXT_PUBLIC_API_URL empty (compose default) = same-origin mode: the browser
+#   calls this server and the route handler at src/app/api/v1/[[...path]]/route.ts
+#   forwards to API_PROXY_URL.
+# - Set it (compose .env override) to have the browser call the API directly;
+#   that requires CORS on the API for the site origin.
+ARG NEXT_PUBLIC_API_URL=
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+ARG API_PROXY_URL=http://api:8000
+ENV API_PROXY_URL=$API_PROXY_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 
 RUN npm run build --workspace @dreamscape/web
