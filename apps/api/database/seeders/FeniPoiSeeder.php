@@ -44,13 +44,15 @@ class FeniPoiSeeder extends Seeder
                 'kind' => $poi['kind'],
                 'latitude' => $poi['latitude'],
                 'longitude' => $poi['longitude'],
-                'meta' => [
+                // Query-builder inserts bypass Eloquent casts, so the JSON
+                // column must be encoded explicitly.
+                'meta' => json_encode([
                     'osm_type' => $poi['osm_type'] ?? null,
                     'osm_id' => $poi['osm_id'] ?? null,
                     'name_en' => $poi['name_en'] ?? null,
                     'name_bn' => $poi['name_bn'] ?? null,
                     'religion' => $poi['religion'] ?? null,
-                ],
+                ], JSON_UNESCAPED_UNICODE),
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
