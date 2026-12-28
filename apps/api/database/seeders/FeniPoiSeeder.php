@@ -56,8 +56,13 @@ class FeniPoiSeeder extends Seeder
             ];
         }
 
-        // Positional upsert arguments — Laravel 13 renamed the third parameter.
-        PointOfInterest::query()->upsert($rows, ['city_id', 'name', 'latitude', 'longitude']);
+        // Delete-first keeps re-seeding idempotent. A plain insert is used on
+        // purpose: upsert() would need a unique index on the conflict columns,
+        // which the Phase 0 table does not define — SQLite (used by PHPUnit)
+        // rejects ON CONFLICT without one.
+        if ($rows !== []) {
+            PointOfInterest::query()->insert($rows);
+        }
 
         $this->command?->info(sprintf('FeniPoiSeeder: seeded %d real OSM POIs for Feni.', count($rows)));
     }

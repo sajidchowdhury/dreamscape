@@ -89,7 +89,7 @@ cd apps/api
 php artisan test
 ```
 
-Filament admin: `http://localhost:8000/admin` — local only. Credentials come from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `apps/api/.env`; the dev-admin seeder refuses to run when `APP_ENV` is not `local`. Cloud/airplane copy and camera constraints are editable in Filament (`WorldConfigResource`) without a redeploy.
+Filament admin: `http://localhost:8000/admin` — local only. Credentials come from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `apps/api/.env`; the dev-admin seeder refuses to run when `APP_ENV` is not `local`. The Phase 2 content resources (points of interest, properties, buildings, floors, units) are manageable there; world config is served by `GET /api/v1/world/config` and edited via seeders for now.
 
 ## Regenerating world geometry
 
