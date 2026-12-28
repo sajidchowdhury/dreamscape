@@ -49,8 +49,12 @@ class CityPoisApiTest extends TestCase
         $this->assertArrayHasKey('coordinates', $poi);
         $this->assertArrayHasKey('display_names', $poi);
         $this->assertArrayHasKey('osm', $poi);
-        $this->assertEquals(23.0, round($poi['coordinates']['latitude'], 0), '', 0.5);
-        $this->assertEquals(91.4, round($poi['coordinates']['longitude'], 0), '', 0.5);
+        // The POI must sit inside the Feni city frame the 3D projection uses
+        // (docs/geo-sources.md): 91.379–91.415 E, 22.992–23.024 N.
+        $this->assertGreaterThan(91.379, $poi['coordinates']['longitude']);
+        $this->assertLessThan(91.415, $poi['coordinates']['longitude']);
+        $this->assertGreaterThan(22.992, $poi['coordinates']['latitude']);
+        $this->assertLessThan(23.024, $poi['coordinates']['latitude']);
     }
 
     public function test_other_cities_have_no_pois(): void
