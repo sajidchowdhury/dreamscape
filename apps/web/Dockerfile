@@ -8,8 +8,11 @@ FROM node:24-slim
 WORKDIR /app
 
 # Install workspace dependencies first for layer caching: npm ci needs the
-# lock file plus every workspace package.json.
+# lock file plus EVERY workspace package.json — including apps/web. If its
+# manifest is missing at install time, npm skips the workspace entirely and
+# `next`/`react`/`three` never install (build fails with "next: not found").
 COPY package.json package-lock.json ./
+COPY apps/web/package.json apps/web/package.json
 COPY packages/api-client/package.json packages/api-client/package.json
 COPY packages/design-tokens/package.json packages/design-tokens/package.json
 COPY packages/shared-types/package.json packages/shared-types/package.json
