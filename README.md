@@ -15,7 +15,7 @@ An immersive 3D real estate discovery platform — a cinematic, interactive 3D w
 ```
 dreamscape/
 ├── apps/
-│   ├── web/            # Next.js 16 (App Router) — the Bangladesh 3D world (Phase 1)
+│   ├── web/            # Next.js 16 (App Router) — world (Phase 1) + Feni city (Phase 2)
 │   └── api/            # Laravel 13 — versioned /api/v1 + Filament admin
 ├── packages/
 │   ├── shared-types/   # TS types mirroring the API contract
@@ -25,7 +25,7 @@ dreamscape/
 │   ├── scripts/geo/    # Natural Earth -> scene-unit world data pipeline (ADR-003)
 │   ├── nginx/          # deployment-time config (later)
 │   └── deployment/     # (later)
-├── docs/               # BUILD-PLAN, ADRs, geo-sources, PHASE-1-REPORT
+├── docs/               # BUILD-PLAN, ADRs, geo-sources, PHASE-1/2 reports
 └── .github/workflows/  # CI: web + api
 ```
 
@@ -113,3 +113,42 @@ node infrastructure/scripts/geo/build-world-data.mjs \
 - Phase 0: foundation — Gate A (PR #1).
 - Phase 1: Bangladesh 3D world — Gate B (see [docs/PHASE-1-REPORT.md](docs/PHASE-1-REPORT.md)).
 - Phase 2 next: Feni city environment, buildings/interiors, MapLibre (not started).
+
+## Phase 2 — Feni city environment (`/city/feni`)
+
+Real OpenStreetMap city fabric (11.8k building footprints, roads, water) with
+real POIs served from the API. The ground plate is a documented decorative
+diorama base; the prototype tower/interior are clearly watermarked (spec §13).
+
+| Route | What it is |
+|---|---|
+| `/city/feni` | city miniature (3D) + MapLibre 2D map toggle + POI overlay |
+| `/city/feni/interior` | first-person prototype interior walkthrough (WASD + mouse) |
+
+Controls: pointer parallax, scroll to zoom, click a POI marker or the overlay
+list to fly there. Reduced-motion snaps instead of flying.
+
+### API additions (`/api/v1`)
+
+```
+GET /api/v1/cities/{slug}/pois         # real OSM POIs (provenance in meta)
+GET /api/v1/cities/{slug}/properties   # published + labeled prototype listings
+GET /api/v1/properties/{id}            # buildings -> floors -> units
+```
+
+New Filament admin resources: Points of interest, Properties, Buildings,
+Floors, Units. Seeders: `FeniPoiSeeder` (real OSM snapshot), 
+`Phase2PrototypeSeeder` (labeled prototype content, no invented coordinates).
+
+### Regenerating the city data
+
+```bash
+python3 infrastructure/scripts/geo/fetch-feni-osm.py        # OSM tiles -> /tmp/feni-osm/raw
+curl -s "https://api.openstreetmap.org/api/0.6/relation/14326698/full" -o /tmp/feni-upazila-boundary.xml
+python3 infrastructure/scripts/geo/stitch-feni-osm.py       # -> /tmp/feni-osm/feni-layers.geojson
+node infrastructure/scripts/geo/build-feni-data.mjs --layers /tmp/feni-osm/feni-layers.geojson
+```
+
+See docs/geo-sources.md (provenance + checksums), docs/PHASE-2-REPORT.md
+(Gate C report) and docs/architecture/ADR-004-maplibre-city-map.md (basemap
+policy).
