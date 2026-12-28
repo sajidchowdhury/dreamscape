@@ -3,6 +3,8 @@
 namespace App\Filament\Resources;
 
 use App\Models\PointOfInterest;
+use BackedEnum;
+use UnitEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -19,11 +21,11 @@ class PointOfInterestResource extends Resource
 {
     protected static ?string $model = PointOfInterest::class;
 
-    protected static ?string $navigationGroup = 'City content';
+    protected static string|UnitEnum|null $navigationGroup = 'City content';
 
-    protected static ?string $navigationIcon = 'heroicon-o-map-pin';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-map-pin';
 
-    public static function schema(Schema $schema): Schema
+    public static function form(Schema $schema): Schema
     {
         return $schema->components([
             Select::make('city_id')
