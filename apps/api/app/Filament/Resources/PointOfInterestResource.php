@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Resources\PointOfInterestResource\Pages;
 use App\Models\PointOfInterest;
 use BackedEnum;
 use UnitEnum;

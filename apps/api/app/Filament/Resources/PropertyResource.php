@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Resources\PropertyResource\Pages;
 use App\Models\Property;
 use BackedEnum;
 use UnitEnum;

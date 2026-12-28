@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Resources\FloorResource\Pages;
 use App\Models\Floor;
 use BackedEnum;
 use UnitEnum;
