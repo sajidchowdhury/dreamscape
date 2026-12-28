@@ -8,7 +8,15 @@ import {
   getProperty as fetchProperty,
 } from '@dreamscape/api-client';
 
-const baseUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000';
+// NEXT_PUBLIC_API_URL semantics:
+//   set (e.g. "http://localhost:8000") → the browser calls the API directly.
+//       This is the non-Docker dev default and needs CORS on the API.
+//   empty string                       → same-origin mode: the browser calls
+//       this Next.js server itself, and the route handler at
+//       src/app/api/v1/[[...path]]/route.ts forwards the calls to the API
+//       service over the internal network (Docker compose default —
+//       no cross-origin requests, no CORS, works on any host/port).
+const baseUrl = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000').trim();
 
 const client = new ApiClient({ baseUrl });
 
