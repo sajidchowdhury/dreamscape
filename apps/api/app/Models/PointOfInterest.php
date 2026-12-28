@@ -7,6 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PointOfInterest extends Model
 {
+    /**
+     * The Phase 0 migration creates "points_of_interest"; Laravel's default
+     * pluralization would guess "point_of_interests", so state it explicitly.
+     */
+    protected $table = 'points_of_interest';
+
     protected $fillable = [
         'city_id',
         'name',
